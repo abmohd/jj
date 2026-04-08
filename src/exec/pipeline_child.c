@@ -38,10 +38,10 @@ static void	close_foreign_heredocs(t_cmd *all_cmds, t_cmd *cmd)
 
 static void	child_cleanup(t_shell *sh, t_cmd *all_cmds, char **argv, int st)
 {
+	(void)all_cmds;
 	if (argv != NULL)
 		ms_argv_free(argv);
-	ms_cmd_clear(&all_cmds);
-	ms_env_clear(&sh->env);
+	ms_shell_cleanup_child(sh);
 	exit(st);
 }
 

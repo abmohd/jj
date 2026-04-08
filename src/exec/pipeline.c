@@ -76,15 +76,21 @@ int	ms_exec_pipeline(t_shell *sh, t_pipeline *p)
 	pids = init_pipe(p, &pgid, &fds[1]);
 	if (pids == NULL)
 		return (ms_setup_signals(), 1);
+	sh->curr_pids = pids;
 	fds[3] = p->count;
 	d[0] = &pgid;
 	d[1] = pids;
 	st = run_loop(sh, p, fds, d);
 	if (st != 0)
+	{
+		sh->curr_pids = NULL;
 		return (pipe_fail(pids));
+	}
 	if (fds[1] >= 0 && fds[1] != STDIN_FILENO)
 		close(fds[1]);
 	if (pgid != -1)
 		ms_jobctl_set_fg(sh, pgid);
-	return (cleanup_pipe(sh, pids, p->count));
+	st = cleanup_pipe(sh, pids, p->count);
+	sh->curr_pids = NULL;
+	return (st);
 }

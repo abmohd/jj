@@ -39,7 +39,11 @@ static void	child_exec_path(t_shell *sh, char *path, char **argv)
 
 	envp = ms_env_to_envp(sh->env);
 	if (envp == NULL)
+	{
+		free(path);
+		ms_shell_cleanup_child(sh);
 		exit(1);
+	}
 	execve(path, argv, envp);
 	code = 1;
 	if (errno == EACCES)
@@ -49,6 +53,7 @@ static void	child_exec_path(t_shell *sh, char *path, char **argv)
 	perror(argv[0]);
 	ms_envp_free(envp);
 	free(path);
+	ms_shell_cleanup_child(sh);
 	exit(code);
 }
 
@@ -73,6 +78,7 @@ static void	child_external_cmd(t_shell *sh, t_cmd *cmd, char *path,
 	if (ms_redirs_setup_child(cmd) != 0)
 	{
 		free(path);
+		ms_shell_cleanup_child(sh);
 		exit(1);
 	}
 	child_exec_path(sh, path, argv);

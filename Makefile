@@ -25,6 +25,7 @@ src/utils/arg_list.c \
 src/utils/redir_list.c \
 src/utils/cmd_list.c \
 src/utils/pipeline.c \
+src/utils/shell_cleanup.c \
 src/utils/part_join.c \
 src/lexer/lex_word.c \
 src/lexer/lex_line.c \
