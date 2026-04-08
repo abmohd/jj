@@ -23,6 +23,8 @@ static void	init_shell(t_shell *sh, char **envp)
 	sh->exit_status = 0;
 	sh->tty_fd = -1;
 	sh->pgid = 0;
+	sh->curr_pipe = NULL;
+	sh->curr_pids = NULL;
 }
 
 static void	setup_interactive(t_shell *sh)

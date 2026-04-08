@@ -78,13 +78,16 @@ int	ms_execute(t_shell *sh, t_pipeline *p)
 
 	if (sh == NULL || p == NULL || p->cmds == NULL)
 		return (0);
+	sh->curr_pipe = p;
 	st = ms_prepare_heredocs(sh, p);
 	if (st != 0)
 	{
 		ms_cleanup_heredocs(p);
+		sh->curr_pipe = NULL;
 		return (st);
 	}
 	st = exec_ready(sh, p);
 	ms_cleanup_heredocs(p);
+	sh->curr_pipe = NULL;
 	return (st);
 }

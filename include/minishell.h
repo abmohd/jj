@@ -92,12 +92,14 @@ typedef struct s_env
 
 typedef struct s_shell
 {
-	t_env	*env;
-	int		last_status;
-	int		tty_fd;
-	pid_t	pgid;
-	int		should_exit;
-	int		exit_status;
+	t_env		*env;
+	int			last_status;
+	int			tty_fd;
+	pid_t		pgid;
+	int			should_exit;
+	int			exit_status;
+	t_pipeline	*curr_pipe;
+	pid_t		*curr_pids;
 }	t_shell;
 
 t_token		*ms_lex_line(const char *line, int *err);
@@ -170,6 +172,8 @@ void		ms_cmd_clear(t_cmd **lst);
 
 t_pipeline	*ms_pipeline_new(void);
 void		ms_pipeline_clear(t_pipeline **p);
+
+void		ms_shell_cleanup_child(t_shell *sh);
 
 int			ms_is_space(char c);
 int			ms_is_op(char c);

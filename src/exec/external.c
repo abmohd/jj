@@ -26,7 +26,11 @@ static void	child_exec(t_shell *sh, char *path, char **argv)
 
 	envp = ms_env_to_envp(sh->env);
 	if (envp == NULL)
+	{
+		free(path);
+		ms_shell_cleanup_child(sh);
 		exit(1);
+	}
 	execve(path, argv, envp);
 	code = 126;
 	if (errno == ENOENT)
@@ -36,6 +40,7 @@ static void	child_exec(t_shell *sh, char *path, char **argv)
 	perror(argv[0]);
 	ms_envp_free(envp);
 	free(path);
+	ms_shell_cleanup_child(sh);
 	exit(code);
 }
 
